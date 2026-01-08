@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Share to Care 💙</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #6dd5ed, #2193b0);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 36px;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #e0f7ff;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        h3 {
+            color: #2193b0;
+            margin-bottom: 10px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, #ff512f, #f09819);
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background-color: #2193b0;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+            background-color: #f7fbff;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #eaf6ff;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+            color: #777;
+        }
+
+        .emoji {
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>💙 Share to Care 🤝</h1>
+<p class="subtitle">Turning surplus into smiles ✨</p>
+
+<div class="container">
+
+    <h3>📝 Add Donation Details</h3>
+
+    <label>👤 Donor Name</label>
+    <input type="text" id="donorName" placeholder="Enter donor name">
+
+    <label>🎁 Item Type</label>
+    <select id="itemType">
+        <option>🍱 Food</option>
+        <option>👕 Clothes</option>
+        <option>💊 Medicines</option>
+        <option>📚 Books</option>
+        <option>🧴 Toiletries</option>
+    </select>
+
+    <label>🔢 Quantity</label>
+    <input type="number" id="quantity" placeholder="Enter quantity">
+
+    <button onclick="addDonation()">➕ Add to Database</button>
+
+    <h3>📊 Donation Records</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>👤 Donor</th>
+                <th>🎁 Item</th>
+                <th>🔢 Quantity</th>
+            </tr>
+        </thead>
+        <tbody id="donationTable"></tbody>
+    </table>
+
+    <div class="footer">
+        🌍 Small acts. Big impact. Together we care.
+    </div>
+
+</div>
+
+<script>
+    // Initialize database (LocalStorage)
+    if (localStorage.getItem("donations") === null) {
+        localStorage.setItem("donations", JSON.stringify([]));
+    }
+
+    function addDonation() {
+        let donor = document.getElementById("donorName").value;
+        let item = document.getElementById("itemType").value;
+        let qty = document.getElementById("quantity").value;
+
+        if (donor === "" || qty === "") {
+            alert("⚠️ Please fill all fields");
+            return;
+        }
+
+        let donation = {
+            donorName: donor,
+            itemType: item,
+            quantity: qty
+        };
+
+        let data = JSON.parse(localStorage.getItem("donations"));
+        data.push(donation);
+        localStorage.setItem("donations", JSON.stringify(data));
+
+        displayData();
+
+        document.getElementById("donorName").value = "";
+        document.getElementById("quantity").value = "";
+    }
+
+    function displayData() {
+        let data = JSON.parse(localStorage.getItem("donations"));
+        let table = document.getElementById("donationTable");
+        table.innerHTML = "";
+
+        data.forEach(d => {
+            let row = `<tr>
+                        <td>${d.donorName}</td>
+                        <td>${d.itemType}</td>
+                        <td>${d.quantity}</td>
+                       </tr>`;
+            table.innerHTML += row;
+        });
+    }
+
+    displayData();
+</script>
+
+</body>
+</html>
